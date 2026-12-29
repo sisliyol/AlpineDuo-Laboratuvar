@@ -15,3 +15,10 @@ ve animasyon zaman çizelgesinde karıştırıldı. Sentetik ses kullanılmadı.
   https://creativecommons.org/licenses/by/4.0/
   Kısa bir bölüm kesildi, filtrelendi ve diğer seslerle karıştırıldı.
 
+CEHENNEM ÇUKURU | MOTOR SESİ
+
+Klasik, önceki rölanti örneğini ve oyun içindeki ses işleme ayarlarını korur.
+Turbo Dizel için yukarıdaki CC0 motor kayıtları, özgün egzoz darbeleri ve
+kompresör havası SoundCraft’ta harmanlandı. Gaz, vites ve patinaja göre
+çalışma anında karıştırılır. İlk paragraftaki sentez bilgisi eski V3
+demodaki ses kaynaklarına aittir.
