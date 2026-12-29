@@ -1,0 +1,17 @@
+KARSIRT 4×4 | DEMO V3 SES KAYNAKLARI
+Kullanılanlar gerçek saha kayıtlarıdır. Kayıtlar kırpıldı, düzey ve ton ayarı yapıldı
+ve animasyon zaman çizelgesinde karıştırıldı. Sentetik ses kullanılmadı.
+
+• Alex Fitzwater / Alex_hears_things — 4WD Engine & Rev (Toyota Hilux dizel 4×4), CC0.
+  https://freesound.org/people/Alex_hears_things/sounds/379914/
+• Mihacappy — dv6_idle_outside (gerçek dizel rölanti), CC0.
+  https://freesound.org/people/Mihacappy/sounds/819134/
+• Alex Fitzwater / Alex_hears_things — Open & Close Car Door in Large Shed (pickup kapısı), CC0.
+  https://freesound.org/people/Alex_hears_things/sounds/379916/
+• DCPoke — Car Door Open and Close 01 (araç kapısı saha kaydı), CC0.
+  https://freesound.org/people/DCPoke/sounds/387983/
+• dobroide — 20190412.diesel.engine.starts (toprak yol/lastik kesiti), CC BY 4.0.
+  https://freesound.org/people/dobroide/sounds/466353/
+  https://creativecommons.org/licenses/by/4.0/
+  Kısa bir bölüm kesildi, filtrelendi ve diğer seslerle karıştırıldı.
+
