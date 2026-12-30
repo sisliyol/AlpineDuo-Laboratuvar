@@ -334,3 +334,29 @@ body:not([data-mode=fish]) #choiceFish,[data-returning] #carry,body[data-seat] :
 }
 #keep:disabled,#cook:disabled{background:#183b40;color:#ffd695}
 
+
+#shareMeal{display:flex;gap:8px;align-items:center;justify-content:center}
+#shareMeal button{border-radius:24px;font-weight:650;min-height:42px;padding:0 14px;font-size:15px;background:#0d343bf2;color:#ffeeda;border:1px solid #fff6}
+#shareMeal button::before{content:'';width:11px;height:11px;background:#ffac54;border-radius:50%}
+#shareMeal #giveGrey::before{background:#bdd2e2}
+#shareMeal button:disabled{color:#e8e7debf;background:#133641d9;border-color:#ffe6cf38}
+#shareMeal button:enabled:hover{background:#1f5956}
+#dining:has(#shareMeal:not([hidden])){left:50%;right:auto;translate:-50%;justify-items:center;max-width:99vw}
+#dining:has(#shareMeal:not([hidden])) .atTable{justify-content:center;max-width:97vw}
+@media(max-height:580px){
+ #dining:has(#shareMeal:not([hidden])){gap:5px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;width:98vw;bottom:max(env(safe-area-inset-bottom),7px)}
+ #dining:has(#shareMeal:not([hidden])) #order{position:absolute;bottom:100%;margin-bottom:5px;font-size:12px}
+ #shareMeal button{min-height:36px;padding:0 10px;font-size:14px}
+}
+@media(max-width:380px){#shareMeal button{font-size:14px;padding:0 12px}#dining:has(#shareMeal:not([hidden])) .atTable button{font-size:14px;padding:0 9px}}
+
+@media(min-width:625px){
+ #dining:has(#shareMeal:not([hidden])){display:flex;flex-wrap:nowrap;gap:12px;align-items:center}
+ #dining:has(#shareMeal:not([hidden])) #order{position:absolute;bottom:calc(100% + 8px);left:50%;translate:-50%;white-space:nowrap}
+ #shareMeal button{min-height:46px}
+}
+@media(min-width:625px) and (max-height:575px){
+ #dining:has(#shareMeal:not([hidden])) #order{bottom:calc(100dvh - 52px - max(env(safe-area-inset-bottom),7px));margin:0}
+ #shareMeal button{min-height:37px}
+}
+
