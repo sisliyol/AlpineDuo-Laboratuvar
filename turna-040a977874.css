@@ -375,3 +375,22 @@ body:not([data-mode=fish]) #shoreCats{display:none}
  #shoreCats button{font-size:13px;padding:5px 10px;column-gap:4px;min-height:40px}
  #shoreCats button::after{font-size:11px}
 }
+
+/* The visit strip leaves the table and the cat's face clear of touch targets. */
+#catCircle{position:fixed;z-index:3;top:calc(max(4.6vh,env(safe-area-inset-top),14px) + 54px);left:50%;transform:translateX(-50%);text-align:center;max-width:96vw;color:#fff;font:16px Summit,sans-serif;pointer-events:none}
+#catCircle>div{display:flex;gap:6px;justify-content:center;align-items:center}
+#catHint{margin:auto auto 5px;padding:5px 14px;background:#08222bd9;color:#fff1d6;border-radius:18px;width:max-content;max-width:94vw}
+#catCircle button{min-height:42px;border-radius:20px;padding:7px 15px;border:1px solid #f5deb444;color:#fff9e8;background:#0e3338ef;font:16px Summit,sans-serif;white-space:nowrap;pointer-events:auto}
+#catCircle button:not(:disabled):hover,#catCircle #backToSeat{color:#142e36;background:#ffd192}
+#catCircle button:disabled{color:#fbd397;opacity:1;cursor:default}
+#catCircle #endRehearsal{background:#202726ce}
+body:is([data-guest],[data-rehearsal]) :is(#action,#catch,#explore,#stick,#dining,#carry,#shoreCats,#company){display:none!important}
+body:is([data-guest],[data-rehearsal]) #catCircle{top:auto;bottom:var(--bot)}
+body.inRoom #rehearse{display:none}
+@media(max-width:700px){
+ #catCircle{width:96vw;top:calc(max(4.6vh,env(safe-area-inset-top),14px) + 93px);font-size:14px}
+ #catCircle button{font-size:14px;white-space:normal;min-height:45px;padding:6px 10px;line-height:1.2}
+ #catCircle>div{gap:4px}
+}
+@media(max-height:460px){#catCircle{font-size:13px}#catCircle button{min-height:35px;font-size:14px}body:is([data-guest],[data-rehearsal]) #catCircle{bottom:max(6px,env(safe-area-inset-bottom))}}
+
