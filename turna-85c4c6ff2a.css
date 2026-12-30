@@ -216,3 +216,22 @@ button:disabled:not(#bait){opacity:.65;cursor:default}
 @media(max-height:480px){#news{left:var(--side);transform:none;bottom:var(--bot);max-width:26vw;font-size:12px;padding:8px 9px}}
 @media(max-width:420px){#copy{padding:0 8px;font-size:12px}#pin{font-size:23px}#crew #players li{grid-template-columns:minmax(0,1fr) 28px 58px}.scorehead{grid-template-columns:minmax(0,1fr) 28px 58px}}
 
+
+.bank-actions{display:flex;align-items:center;justify-content:center;gap:10px}
+#bankVR{background:#0c3445e0}
+#bank:not([hidden])~#back,#wander{font-size:16px;padding:0 17px;min-height:46px;gap:7px}
+#bank:not([hidden])~#back{background:#082532c9;color:white;border:1px solid #ffffff4d}
+#bank:not([hidden])~#back:hover,#wander:hover{background:#15485d}
+#wander svg{width:19px}
+[data-bank] #reset,#action[data-phase=releasing],body[data-returning] #catch{display:none}
+@media(pointer:coarse),(max-width:700px){
+ .bank-actions{flex-direction:column;gap:8px}
+ .bank-actions #back{order:-1}
+ #bank:not([hidden])~#back{font-size:15px;min-height:39px}
+ #bankVR{position:absolute;right:0;bottom:109px}
+ #wander{padding:0 11px;min-height:41px;font-size:15px}
+ [data-bank] #cast{min-width:132px}
+ [data-bank] .buttons{gap:7px}
+}
+@media(max-width:330px){#wander svg{display:none}}
+
