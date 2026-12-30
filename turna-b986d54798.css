@@ -282,3 +282,55 @@ button:disabled:not(#bait){opacity:.65;cursor:default}
  #baitPicker [data-bait] svg{width:26%}
  #baitPicker small{font-size:12px}
 }
+
+#choiceFish{position:fixed;top:39%;left:50%;translate:-50% -50%;display:flex;gap:10px;white-space:nowrap}
+#choiceFish button{position:static;translate:none;min-height:48px;border-radius:32px;gap:9px;padding:0 18px;font-size:17px}
+#keep{background:#0b3636f5;color:white;border:1px solid #cae9cca6;box-shadow:0 5px 18px #00182735}
+#keep svg{color:var(--gold)}
+body:not([data-mode=fish]) #choiceFish,[data-returning] #carry,body[data-seat] :is(#explore,#stick){display:none}
+#carry{position:fixed;top:calc(max(4.6vh,env(safe-area-inset-top),14px) + 56px);left:var(--side);font-size:15px;min-height:39px;gap:7px;padding:0 15px}
+#carry svg{color:var(--gold);width:19px}
+#notice,#order{background:#092633ed;color:#fff4df;padding:9px 16px;border-radius:24px;font-size:16px;text-align:center}
+#notice{position:fixed;left:50%;translate:-50%;top:18vh;pointer-events:none;white-space:nowrap}
+#dining{position:fixed;bottom:var(--bot);left:50%;translate:-50%;display:grid;justify-items:center;gap:9px;width:max-content;max-width:97vw}
+.atTable,#routes{display:flex;gap:9px}
+.atTable button,#nearby button:not(.orb){font-size:17px;min-height:46px;padding:0 18px}
+#bag{width:min(94vw,485px);padding:0 24px 24px}
+#bag .spine{margin:0 -24px 8px}
+#shutBag{position:absolute;right:19px;top:23px}
+#stock{padding:3px 0 10px;max-height:49dvh;overflow:auto;touch-action:pan-y}
+#stock *{touch-action:pan-y}
+#stock button{border-radius:12px;margin:3px 0;padding:6px 9px;width:100%;justify-content:flex-start;font-size:16px;gap:12px;color:#183539;background:#eaece3}
+#stock button[aria-pressed=true]{box-shadow:inset 0 0 0 2px #347876;background:#d2e5d6}
+#stock svg{width:81px;height:38px}#stock small{margin-left:auto;white-space:nowrap}
+#stock p{font-size:16px;line-height:1.4;margin:.55em 0}
+#routes{flex-wrap:wrap}#routes button{background:#183e40;color:white;flex:1;min-height:42px;white-space:nowrap;font-size:16px;padding:0 14px}
+#routes .primary{background:var(--gold);color:#102b2f;flex-basis:100%}
+#nearby{flex-wrap:wrap;justify-content:flex-end;max-width:90vw}
+@media(max-width:680px),(max-height:490px){
+ #choiceFish{gap:6px;top:36%}#choiceFish button{min-height:42px;padding:0 11px;font-size:15px;gap:6px}
+ #bag{padding:0 16px 16px}#bag .spine{margin:0 -16px 6px}#shutBag{right:14px;top:16px}
+ #stock button{font-size:14px;gap:6px}#stock svg{width:61px}
+ #intro .choices button{flex:1 1 40%;padding:0 7px;gap:6px;font-size:16px}
+ #intro .choices #log{flex-basis:40%;margin:0}
+ #order{font-size:14px}#carry{top:calc(max(4.6vh,env(safe-area-inset-top),14px) + 48px);min-height:34px;font-size:14px}
+ .atTable button,#nearby button:not(.orb){padding:0 11px;font-size:15px;min-height:42px}
+ .atTable{gap:5px}#nearby{max-width:min(66vw,430px);gap:6px}
+}
+@media(max-height:490px) and (min-width:605px){#intro .choices button,#intro .choices #log{flex:1 0 auto;min-height:39px;font-size:15px}}
+@media(max-width:370px){#choiceFish button{font-size:14px}.atTable button{padding:0 8px}}
+
+
+@media(min-aspect-ratio:6/5){
+ #dining{left:auto;right:var(--side);translate:none;justify-items:end;max-width:42vw}
+ .atTable{flex-wrap:wrap;justify-content:flex-end;max-width:42vw}
+ #order{font-size:15px}
+ .atTable button{padding:0 14px;font-size:16px}
+}
+@media(max-height:480px){
+ #order{font-size:13px;padding:6px 11px}
+ .atTable button{font-size:14px;min-height:36px;padding:0 10px}
+ #nearby{max-width:77vw}
+}
+#keep:disabled,#cook:disabled{background:#183b40;color:#ffd695}
+

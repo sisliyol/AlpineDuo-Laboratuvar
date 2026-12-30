@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<title>Turna Gölü · V9 · Alpine Duo</title><meta name="theme-color" content="#0a2631"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect rx='8' width='32' height='32' fill='%23112d36'/%3E%3Cpath d='m3 22 11-17 5 8 3-3 8 12z' fill='%23f8c27e'/%3E%3C/svg%3E">
-<link rel="preload" href="./assets/summit.ttf" as="font" crossorigin><link rel="stylesheet" href="./turna-067090db9f.css"></head>
+<title>Turna Gölü · V10 · Alpine Duo</title><meta name="theme-color" content="#0a2631"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect rx='8' width='32' height='32' fill='%23112d36'/%3E%3Cpath d='m3 22 11-17 5 8 3-3 8 12z' fill='%23f8c27e'/%3E%3C/svg%3E">
+<link rel="preload" href="./assets/summit.ttf" as="font" crossorigin><link rel="stylesheet" href="./turna-b986d54798.css"></head>
 <body data-mode="intro">
 <canvas id="view" aria-label="Turna Gölü ve Turna Konağı"></canvas>
 <div id="shade"></div>
 <header>
-<button id="home" title="Ana menü" aria-label="Ana menü"><svg width="48" height="38" viewBox="0 0 48 38"><path fill="currentColor" d="M0 30 17 3l7 11-4 6-3-5L8 30zm16 0L31 7l15 23h-8L31 19l-7 11z"/><path stroke="#ffd192" fill="none" stroke-width="2.3" d="M2 34h39"/></svg><span>ALPINE DUO <i>V9</i></span></button>
+<button id="home" title="Ana menü" aria-label="Ana menü"><svg width="48" height="38" viewBox="0 0 48 38"><path fill="currentColor" d="M0 30 17 3l7 11-4 6-3-5L8 30zm16 0L31 7l15 23h-8L31 19l-7 11z"/><path stroke="#ffd192" fill="none" stroke-width="2.3" d="M2 34h39"/></svg><span>ALPINE DUO <i>V10</i></span></button>
 <nav><button id="dusk" class="orb" title="Kuzey ışıkları" aria-label="Kuzey ışıkları"></button><button id="sound" class="orb" aria-label="Sesi aç" title="Ses"></button><button id="help" class="orb" aria-label="Nasıl oynanır?" title="Nasıl oynanır?"></button><button id="full" class="orb" aria-label="Tam ekran" title="Tam ekran"></button></nav>
 </header>
 <main id="intro">
@@ -16,6 +16,7 @@
 <button class="primary" id="start"><span data-icon="hook"></span>Oltayı al</button>
 
 <button class="ghost" id="walk"><span data-icon="compass"></span>Kıyıyı keşfet</button>
+<button class="ghost" id="mill"><span data-icon="mill"></span>Su Değirmeni</button>
 <button class="ghost" id="log" aria-haspopup="dialog"><span data-icon="book"></span>Av defteri</button>
 <button class="ghost" id="vr" hidden><span data-icon="vr"></span>VR'a gir</button>
 </div>
@@ -26,8 +27,24 @@
 <div class="meter" hidden><b></b></div>
 <div class="buttons"><button id="wander" class="ghost" title="Yürümeye devam et (E)" hidden><span data-icon="compass"></span>Yürü</button><button class="orb" id="reset" title="Oltayı yerine koy (R)" aria-label="Oltayı yerine koy"></button><button class="primary" id="cast"></button><button class="orb" id="look" aria-label="Göle dön" title="Göle dön"></button></div>
 </div>
-<button id="release" hidden disabled title="Suya bırak (B)"><span data-icon="waves"></span>Suya bırak<kbd>B</kbd></button>
-<div id="explore"><div class="key">W A S D &nbsp; / &nbsp; Ok tuşlarıyla yürü · Sürükleyerek bak</div><div class="bank-actions"><button id="bank" class="primary" title="Kıyıdan olta al (E)" hidden><span data-icon="hook"></span>Burada avlan</button><button id="bankVR" class="orb" aria-label="Burada VR ile avlan" title="Burada VR ile avlan" hidden><span data-icon="vr"></span></button><button class="primary" id="back">İskeleye dön</button></div></div>
+<div id="choiceFish"><button id="keep" hidden title="Kovaya koy (K)"><span data-icon="pail"></span><span>Kovaya koy</span></button>
+<button id="release" hidden disabled title="Suya bırak (B)"><span data-icon="waves"></span>Suya bırak<kbd>B</kbd></button></div>
+<button id="carry" class="ghost" hidden><span data-icon="pail"></span><span id="loadout"></span></button>
+<div id="notice" role="status" hidden></div>
+<section id="dining" hidden>
+ <div id="order"></div>
+ <div class="atTable"><button id="rotateSeat" class="ghost">Yer değiştir</button><button id="cook" class="primary"></button><button id="rise" class="ghost">Kalk</button></div>
+</section>
+<dialog id="bag" aria-labelledby="bagTitle">
+ <div class="spine"><div class="eyebrow">TURNA GÖLÜ</div><h2 id="bagTitle">Av kovası</h2><button class="orb" id="shutBag" aria-label="Kapat"><span data-icon="close"></span></button></div>
+ <div id="stock"></div>
+ <div id="routes">
+  <button class="primary" id="toMill"><span data-icon="mill"></span>Su Değirmeni</button>
+  <button class="ghost" id="toCabin">Balıkçı evi</button>
+  <button class="ghost" id="toDock">İskele</button>
+ </div>
+</dialog>
+<div id="explore"><div class="key">W A S D &nbsp; / &nbsp; Ok tuşlarıyla yürü · Sürükleyerek bak</div><div class="bank-actions" id="nearby" hidden><button id="inside" class="ghost">İçeri gir</button><button id="sit" class="primary">Masaya otur</button><button id="lights" class="ghost">Işıkları kapat</button><button id="locker" class="primary">Eve bırak</button><button id="unpack" class="ghost">Kovaya al</button><button id="visitVR" class="orb" aria-label="Burada VR'a gir"><span data-icon="vr"></span></button></div><div class="bank-actions"><button id="bank" class="primary" title="Kıyıdan olta al (E)" hidden><span data-icon="hook"></span>Burada avlan</button><button id="bankVR" class="orb" aria-label="Burada VR ile avlan" title="Burada VR ile avlan" hidden><span data-icon="vr"></span></button><button class="primary" id="back">İskeleye dön</button></div></div>
 <div id="stick"><b></b></div>
 <dialog id="album" aria-labelledby="albumHeading">
  <div class="spine"><div class="eyebrow">TURNA GÖLÜ</div><h2 id="albumHeading">Av defteri</h2><button id="closeBook" class="orb" aria-label="Defteri kapat"><span data-icon="close"></span></button></div>
@@ -56,6 +73,7 @@
 <p><b>Sazlıkta turna.</b> Turuncu balığı sazların hemen dışına at. Kanca takılırsa iki kez kısa çek, arada gevşet. Sürekli asılırsan misina kopar.</p>
 <p><b>3 · Şamandırayı izle.</b> Suya batınca bir kez dokun. Tekrar basılı tutarak sar. Gerilim kırmızıya döndüğünde bırak, düşünce devam et.</p>
 <p><b>4 · Avını incele.</b> Fotoğrafın otomatik kaydedilir. Balığın üstündeki “Suya bırak” düğmesine dokun veya B tuşuna bas. Balık simgesinden ya da J ile defteri aç. R oltayı yerine koyar.</p>
+<p><b>5 · Avını götür.</b> Balık kepçedeyken Kovaya koy veya K ile sakla. Kova simgesinden balıkçı evine ya da Su Değirmeni’ne gidebilirsin. Evde altı balığa yer var. Terasta bir sandalyeye dokun, kovandan bir balık seç. Her yüzünü sekiz saniye pişir, sonra tabağa al. Kapının yanındaki şalter tüm restoranı aydınlatır.</p>
 </section>
 <section id="vrGuide" hidden>
 <label class="hapticSetting">Kumanda titreşimi
@@ -67,7 +85,9 @@
 <p><b>3 · Sarma.</b> Kamışı iki elle tutabilirsin. Makarayı kavrayıp çevir veya tetiği kullan. Kolu bırakmak için kavramayı aç. Sazlığa takılırsan tetiği iki kez kısa çekip arada bırak.</p>
 <p><b>4 · Suya bırakma.</b> Önündeki balığı boş elinle kavra ve suya uzat. Elini açınca balık yüzer. Suda tutarsan kuyruğuyla su sıçratır ve 6 saniyede elinden kurtulur.</p>
 <p><b>El takibi.</b> Destekleniyorsa baş ve orta parmağı birleştirerek kavra. İşaret parmağıyla başparmağı birleştirmek tetik işlevi görür.</p>
+<p><b>Yemi tak.</b> Oltayı kavra. Makara kolunu tutup bırak, kamış alçalır. Soldaki çantadan bir yem alıp kancaya yaklaştır ve bırak. Kutudan almak da kancayı yaklaştırır.</p>
+<p><b>Kova ve gezi.</b> Balığı kovaya götürüp elini aç. İskelede veya kıyıda atış öncesi başparmak çubuğuna bas ya da Gezi işaretine bakıp tetiğe dokun. Menüde başınla hedefle, tetikle veya işaret parmağı ve başparmağınla seç.</p>
 <p>A veya X ile dokuz yemi sırayla gez. El takibinde kamışı tutarken boş elinin baş ve işaret parmağını birleştir. Balık kepçedeyken A veya X ile doğrudan suya bırakabilirsin. B veya Y ile görüşü ortala ve oltayı yerine koy. VR için başlığın tarayıcısından aç.</p>
 </section></dialog>
 <div id="load"><div>Turna <em>Gölü</em></div><small>Göl hazırlanıyor…</small></div>
-<script type="module" src="./turna-26d3518c8b.js"></script></body></html>
+<script type="module" src="./turna-dcb1b4a562.js"></script></body></html>
