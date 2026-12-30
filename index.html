@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<title>Turna Gölü · Alpine Duo</title><meta name="theme-color" content="#0a2631"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect rx='8' width='32' height='32' fill='%23112d36'/%3E%3Cpath d='m3 22 11-17 5 8 3-3 8 12z' fill='%23f8c27e'/%3E%3C/svg%3E">
-<link rel="preload" href="./assets/summit.ttf" as="font" crossorigin><link rel="stylesheet" href="./turna-2ea5fbe0c7.css"></head>
+<title>Turna Gölü · V4 · Alpine Duo</title><meta name="theme-color" content="#0a2631"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect rx='8' width='32' height='32' fill='%23112d36'/%3E%3Cpath d='m3 22 11-17 5 8 3-3 8 12z' fill='%23f8c27e'/%3E%3C/svg%3E">
+<link rel="preload" href="./assets/summit.ttf" as="font" crossorigin><link rel="stylesheet" href="./turna-755e3c2310.css"></head>
 <body data-mode="intro">
 <canvas id="view" aria-label="Turna Gölü ve Turna Konağı"></canvas>
 <div id="shade"></div>
 <header>
-<button id="home" title="Ana menü" aria-label="Ana menü"><svg width="48" height="38" viewBox="0 0 48 38"><path fill="currentColor" d="M0 30 17 3l7 11-4 6-3-5L8 30zm16 0L31 7l15 23h-8L31 19l-7 11z"/><path stroke="#ffd192" fill="none" stroke-width="2.3" d="M2 34h39"/></svg><span>ALPINE DUO <i>LAB</i></span></button>
+<button id="home" title="Ana menü" aria-label="Ana menü"><svg width="48" height="38" viewBox="0 0 48 38"><path fill="currentColor" d="M0 30 17 3l7 11-4 6-3-5L8 30zm16 0L31 7l15 23h-8L31 19l-7 11z"/><path stroke="#ffd192" fill="none" stroke-width="2.3" d="M2 34h39"/></svg><span>ALPINE DUO <i>V4</i></span></button>
 <nav><button id="dusk" class="orb" title="Kuzey ışıkları" aria-label="Kuzey ışıkları"></button><button id="sound" class="orb" aria-label="Sesi aç" title="Ses"></button><button id="help" class="orb" aria-label="Nasıl oynanır?" title="Nasıl oynanır?"></button><button id="full" class="orb" aria-label="Tam ekran" title="Tam ekran"></button></nav>
 </header>
 <main id="intro">
@@ -14,11 +14,13 @@
 <h1>Turna <em>Gölü</em></h1>
 <div class="choices">
 <button class="primary" id="start"><span data-icon="hook"></span>Oltayı al</button>
+
 <button class="ghost" id="walk"><span data-icon="compass"></span>Kıyıyı keşfet</button>
+<button class="ghost" id="log" aria-haspopup="dialog"><span data-icon="book"></span>Av defteri</button>
 <button class="ghost" id="vr" hidden><span data-icon="vr"></span>VR'a gir</button>
 </div>
 </main>
-<div id="catch"><span data-icon="fish"></span><b id="n">0</b><i></i><button id="bait" title="Yemi değiştir (Y)"></button></div>
+<div id="catch"><button id="openLog" aria-label="Av defterini aç" title="Av defteri (J)" aria-haspopup="dialog"><span data-icon="fish"></span><b id="n">0</b></button><i></i><button id="bait" title="Yemi değiştir (Y)"></button></div>
 <div id="action">
 <div id="hint"></div>
 <div class="meter" hidden><b></b></div>
@@ -26,14 +28,29 @@
 </div>
 <div id="explore"><div class="key">W A S D &nbsp; / &nbsp; Ok tuşlarıyla yürü · Sürükleyerek bak</div><button class="primary" id="back">İskeleye dön</button></div>
 <div id="stick"><b></b></div>
+<dialog id="album" aria-labelledby="albumHeading">
+ <div class="spine"><div class="eyebrow">TURNA GÖLÜ</div><h2 id="albumHeading">Av defteri</h2><button id="closeBook" class="orb" aria-label="Defteri kapat"><span data-icon="close"></span></button></div>
+ <div id="stats"><span>Toplam av <b id="total"></b></span><button id="jumpToBest">Rekor <b id="best"></b> ↗</button></div>
+ <article id="entry">
+  <img id="memory" alt="İskelede yakaladığın alabalık" hidden>
+  <div class="entryData">
+   <small id="albumName"></small><strong id="detail"></strong>
+   <span id="when"></span><span id="how"></span>
+   <a id="saveImage" title="Fotoğrafı indir" aria-label="Fotoğrafı indir" hidden><span data-icon="save"></span></a>
+  </div>
+ </article>
+ <h3 id="rowsTitle">Son avlar</h3><div id="entries"></div>
+ <p id="journalInfo"></p>
+</dialog>
 <dialog id="guide"><button class="orb" id="close" aria-label="Kapat"></button>
 <div class="eyebrow">TURNA GÖLÜ</div><h2>İlk avın</h2>
 <div class="tabs"><button id="normal">Ekran</button><button id="headset">VR ve eller</button></div>
 <section id="screenGuide">
+
 <p><b>1 · Yemi seç.</b> Sol üstteki yem adına dokun veya Y tuşuna bas. Sürükleyerek göle doğru bak.</p>
 <p><b>2 · Oltayı at.</b> Atış düğmesine ya da boşluk tuşuna basılı tut. Mesafe için biraz bekle, ardından bırak.</p>
 <p><b>3 · Şamandırayı izle.</b> Suya batınca bir kez dokun. Tekrar basılı tutarak sar. Gerilim kırmızıya döndüğünde bırak, düşünce devam et.</p>
-<p><b>4 · Suya bırak.</b> Balığı inceledikten sonra suya geri gönder. R tuşuyla oltayı yerine koyabilirsin.</p>
+<p><b>4 · Avını kaydet.</b> Balığı bir saniye elinde tut, ardından suya bırak. Balık simgesinden veya J tuşuyla av defterini aç. R tuşuyla oltayı yerine koyabilirsin.</p>
 </section>
 <section id="vrGuide" hidden>
 <p><b>1 · Kavrama.</b> Sağdaki sapa uzanıp yan kavrama tuşunu basılı tut. Alternatif olarak tetiğe bir kez bas. Soldaki yemi diğer elinle alıp sapa yaklaştırarak bırak.</p>
@@ -43,4 +60,4 @@
 <p>A veya X ile yem seç. B veya Y ile iskeleyi ortala ve oltayı yerine koy. VR için başlığın tarayıcısından aç.</p>
 </section></dialog>
 <div id="load"><div>Turna <em>Gölü</em></div><small>Göl hazırlanıyor…</small></div>
-<script type="module" src="./turna-fb418a4995.js"></script></body></html>
+<script type="module" src="./turna-c1bbf56fc5.js"></script></body></html>
