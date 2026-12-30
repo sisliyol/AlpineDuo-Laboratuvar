@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<title>Turna Gölü · V14 · Alpine Duo</title><meta name="theme-color" content="#0a2631"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect rx='8' width='32' height='32' fill='%23112d36'/%3E%3Cpath d='m3 22 11-17 5 8 3-3 8 12z' fill='%23f8c27e'/%3E%3C/svg%3E">
-<link rel="preload" href="./assets/summit.ttf" as="font" crossorigin><link rel="stylesheet" href="./turna-1dee56d501.css"></head>
+<title>Turna Gölü · V15 · Alpine Duo</title><meta name="theme-color" content="#0a2631"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect rx='8' width='32' height='32' fill='%23112d36'/%3E%3Cpath d='m3 22 11-17 5 8 3-3 8 12z' fill='%23f8c27e'/%3E%3C/svg%3E">
+<link rel="preload" href="./assets/summit.ttf" as="font" crossorigin><link rel="stylesheet" href="./turna-c5fbe0caaf.css"></head>
 <body data-mode="intro">
 <canvas id="view" aria-label="Turna Gölü ve Turna Konağı"></canvas>
 <div id="shade"></div>
 <header>
-<button id="home" title="Ana menü" aria-label="Ana menü"><svg width="48" height="38" viewBox="0 0 48 38"><path fill="currentColor" d="M0 30 17 3l7 11-4 6-3-5L8 30zm16 0L31 7l15 23h-8L31 19l-7 11z"/><path stroke="#ffd192" fill="none" stroke-width="2.3" d="M2 34h39"/></svg><span>ALPINE DUO <i>V14</i></span></button>
+<button id="home" title="Ana menü" aria-label="Ana menü"><svg width="48" height="38" viewBox="0 0 48 38"><path fill="currentColor" d="M0 30 17 3l7 11-4 6-3-5L8 30zm16 0L31 7l15 23h-8L31 19l-7 11z"/><path stroke="#ffd192" fill="none" stroke-width="2.3" d="M2 34h39"/></svg><span>ALPINE DUO <i>V15</i></span></button>
 <nav><button id="dusk" class="orb" title="Kuzey ışıkları" aria-label="Kuzey ışıkları"></button><button id="sound" class="orb" aria-label="Sesi aç" title="Ses"></button><button id="help" class="orb" aria-label="Nasıl oynanır?" title="Nasıl oynanır?"></button><button id="full" class="orb" aria-label="Tam ekran" title="Tam ekran"></button></nav>
 </header>
 <main id="intro">
@@ -30,6 +30,10 @@
 <div id="choiceFish"><button id="keep" hidden title="Kovaya koy (K)"><span data-icon="pail"></span><span>Kovaya koy</span></button>
 <button id="release" hidden disabled title="Suya bırak (B)"><span data-icon="waves"></span>Suya bırak<kbd>B</kbd></button></div>
 <button id="carry" class="ghost" hidden><span data-icon="pail"></span><span id="loadout"></span></button>
+<div id="shoreCats" role="group" aria-label="Kedilere mama ver" hidden>
+ <button id="snackOrange" title="Tarçın’a mama ver">Tarçın</button>
+ <button id="snackGrey" title="Duman’a mama ver">Duman</button>
+</div>
 <div id="notice" role="status" hidden></div>
 <section id="dining" hidden>
  <div id="order"></div>
@@ -77,6 +81,7 @@
 <p><b>Sazlıkta turna.</b> Turuncu balığı sazların hemen dışına at. Kanca takılırsa iki kez kısa çek, arada gevşet. Sürekli asılırsan misina kopar.</p>
 <p><b>3 · Şamandırayı izle.</b> Suya batınca bir kez dokun. Tekrar basılı tutarak sar. Gerilim kırmızıya döndüğünde bırak, düşünce devam et.</p>
 <p><b>4 · Avını incele.</b> Fotoğrafın otomatik kaydedilir. Balığın üstündeki “Suya bırak” düğmesine dokun veya B tuşuna bas. Balık simgesinden ya da J ile defteri aç. R oltayı yerine koyar.</p>
+<p><b>Tarçın ve Duman.</b> Değirmende gezinen kediler avlanırken de yanına gelir. İlk ziyaret 3. dakikada, sonrakiler 4 dakika arayla. İki dakika içinde adına dokunup mama verdiğin kedi av boyunca kalır. Mama kovandan düşmez. Başını parmağınla veya fareyle okşa. Masada pişirdiğin balıktan da bir lokma paylaşabilirsin.</p>
 <p><b>5 · Avını götür.</b> Balık kepçedeyken Kovaya koy veya K ile sakla. Kova simgesinden balıkçı evine ya da Su Değirmeni’ne gidebilirsin. Evde altı balığa yer var. Terasta bir sandalyeye dokun, kovandan bir balık seç. Her yüzünü sekiz saniye pişir, sonra tabağa al. Kapının yanındaki şalter tüm restoranı aydınlatır.</p>
 </section>
 <section id="vrGuide" hidden>
@@ -93,7 +98,8 @@
 <p><b>Kova ve gezi.</b> Balığı kovaya götürüp elini aç. İskelede veya kıyıda atış öncesi başparmak çubuğuna bas ya da Gezi işaretine bakıp tetiğe dokun. Menüde başınla hedefle, tetikle veya işaret parmağı ve başparmağınla seç. Kovanın ahşap sapını kavrayıp giderken elinde taşı. Bıraktığında yanındaki sehpaya yerleşir.</p>
 <p><b>Su Değirmeni.</b> Girişte ışık şalterine elinle dokun. Masada soldaki kovadan balığı al, ızgaraya uzat ve halka yeşile dönünce bırak. Sağdaki maşayı kavra. İlk yüz pişince balığa uzanıp bileğini çevir veya maşayı hafifçe kaldırıp yana çek. Diğer yüz de pişince maşayla tut, tabağına çekip bırak.</p>
 <p><b>Sofrada.</b> Çatalı ve bıçağı sapından kavra. Çatalı balığa bastır ve bıçağı birkaç santim ileri geri hareket ettir. Çatalı ağzına doğru kaldır. Elini yüzünden bir karış uzakta tutman yeterli. Tek elle oynamak için önce bıçakla kes, sonra çatalı al. Dört lokmada tabağını bitirebilirsin.</p>
+<p><b>Kucağına al.</b> Ellerini boşalt. Yakındaki kediye bak, iki elini önünde açıp birlikte kavra. El takibinde iki elinle aynı anda parmaklarını birleştir. Bir elinle tutarken diğeriyle başını okşa. İki elini de açınca yerine iner. Avlanırken Gezi menüsünden mama verebilirsin. Sofrada çatalındaki lokmayı ağzına uzatabilirsin.</p>
 <p>A veya X ile dokuz yemi sırayla gez. El takibinde kamışı tutarken boş elinin baş ve işaret parmağını birleştir. Balık kepçedeyken A veya X ile doğrudan suya bırakabilirsin. B veya Y ile görüşü ortala ve oltayı yerine koy. VR için başlığın tarayıcısından aç.</p>
 </section></dialog>
 <div id="load"><div>Turna <em>Gölü</em></div><small>Göl hazırlanıyor…</small></div>
-<script type="module" src="./turna-e53693bae7.js"></script></body></html>
+<script type="module" src="./turna-f56eae6be0.js"></script></body></html>

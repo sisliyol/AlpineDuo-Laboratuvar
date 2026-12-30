@@ -360,3 +360,18 @@ body:not([data-mode=fish]) #choiceFish,[data-returning] #carry,body[data-seat] :
  #shareMeal button{min-height:37px}
 }
 
+
+#shoreCats{position:fixed;right:var(--side);top:calc(max(4.6vh,env(safe-area-inset-top),14px) + 58px);display:flex;gap:7px}
+#shoreCats button{display:grid;grid-template-columns:10px auto;column-gap:8px;padding:6px 16px 7px;border-radius:22px;min-height:46px;background:#0d343bf0;color:#fff5de;font:600 15px/1.15 system-ui;border:1px solid #dfe5d96b}
+#shoreCats button::before{content:'';width:10px;height:10px;border-radius:50%;grid-row:1/3;background:#ffa655}
+#shoreCats #snackGrey::before{background:#bdd2e2}
+#shoreCats button::after{content:'Mama ver';font-size:12px;font-weight:450;color:#f9d6a2}
+#shoreCats button.fed::after{content:'Yine ver';color:#9af4e0}
+#shoreCats button:disabled{opacity:.77}
+#shoreCats button:enabled:hover{background:#205553}
+body:not([data-mode=fish]) #shoreCats{display:none}
+@media(max-width:560px),(max-height:470px){
+ #shoreCats{gap:4px;top:calc(max(4.6vh,env(safe-area-inset-top),14px) + 48px)}
+ #shoreCats button{font-size:13px;padding:5px 10px;column-gap:4px;min-height:40px}
+ #shoreCats button::after{font-size:11px}
+}
