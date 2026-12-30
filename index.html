@@ -1,63 +1,46 @@
 <!doctype html>
-<html lang="tr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
-<meta name="theme-color" content="#10191f">
-<title>Cehennem Çukuru • Alpine Duo</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2310191f'/%3E%3Cpath d='M4 51L27 10l8 14-7 12-2-4-10 19zm21 0 17-30 18 30H47l-5-10-6 10z' fill='%23ff7028'/%3E%3C/svg%3E">
-<link rel="preload" href="./assets/summit.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="./lab-114966ceee.css">
-</head>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Turna Gölü · Alpine Duo</title><meta name="theme-color" content="#0a2631"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect rx='8' width='32' height='32' fill='%23112d36'/%3E%3Cpath d='m3 22 11-17 5 8 3-3 8 12z' fill='%23f8c27e'/%3E%3C/svg%3E">
+<link rel="preload" href="./assets/summit.ttf" as="font" crossorigin><link rel="stylesheet" href="./turna-2ea5fbe0c7.css"></head>
 <body data-mode="intro">
-<canvas id="screen" aria-label="Cehennem Çukuru dağ yolu"></canvas>
-<canvas id="lens" hidden aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas>
-<div id="veil"></div>
-<div id="brand"><svg viewBox="0 0 58 42"><path fill="#ff7028" d="M0 41 23 0l8 14-7 12-2-4-10 19zm21 0L38 11l18 30H43l-5-10-6 10z"/></svg>ALPINE DUO<span>LAB</span></div>
-<div id="tools">
-<button class="playOnly" data-do="camera" aria-label="Kamerayı değiştir" title="Kamera (C)" data-icon="camera"></button>
-<button class="playOnly" data-do="reset" aria-label="Son kayıt noktasına dön" title="Yola dön (R)" data-icon="reset"></button>
-<button data-do="sound" aria-label="Ses" title="Ses (M)" data-icon="sound"></button>
-<button id="full" data-do="full" aria-label="Tam ekran" title="Tam ekran" data-icon="expand"></button>
-<button class="playOnly" data-do="pause" aria-label="Duraklat" title="Duraklat (Esc)" data-icon="pause"></button>
-</div>
+<canvas id="view" aria-label="Turna Gölü ve Turna Konağı"></canvas>
+<div id="shade"></div>
+<header>
+<button id="home" title="Ana menü" aria-label="Ana menü"><svg width="48" height="38" viewBox="0 0 48 38"><path fill="currentColor" d="M0 30 17 3l7 11-4 6-3-5L8 30zm16 0L31 7l15 23h-8L31 19l-7 11z"/><path stroke="#ffd192" fill="none" stroke-width="2.3" d="M2 34h39"/></svg><span>ALPINE DUO <i>LAB</i></span></button>
+<nav><button id="dusk" class="orb" title="Kuzey ışıkları" aria-label="Kuzey ışıkları"></button><button id="sound" class="orb" aria-label="Sesi aç" title="Ses"></button><button id="help" class="orb" aria-label="Nasıl oynanır?" title="Nasıl oynanır?"></button><button id="full" class="orb" aria-label="Tam ekran" title="Tam ekran"></button></nav>
+</header>
 <main id="intro">
-<div class="tag"><i></i> TEK OYUNCULU <b>/</b> 4×4</div>
-<h1>CEHENNEM<br><em>ÇUKURU</em></h1>
-<div id="spec"><strong>550 m</strong><span></span>8 etap<span></span><b><i></i><i></i><i></i></b>Aşırı zor</div>
-<div class="actions"><button class="primary" data-do="start" disabled><span id="startText">Hazırlanıyor…</span><i data-icon="next"></i></button>
-<button class="alt" data-do="help" aria-label="Nasıl oynanır?" title="Nasıl oynanır?" data-icon="help"></button>
-<button class="alt" data-do="vr" hidden aria-label="VR'a gir" title="VR" data-icon="vr"></button></div>
-<div id="best"></div>
+<div class="eyebrow"><b></b> KIŞ BALIKÇILIĞI</div>
+<h1>Turna <em>Gölü</em></h1>
+<div class="choices">
+<button class="primary" id="start"><span data-icon="hook"></span>Oltayı al</button>
+<button class="ghost" id="walk"><span data-icon="compass"></span>Kıyıyı keşfet</button>
+<button class="ghost" id="vr" hidden><span data-icon="vr"></span>VR'a gir</button>
+</div>
 </main>
-<section id="hud">
-<div id="stage"><div><span id="segment">01 / 08</span><strong id="name">Kırık Eşik</strong></div>
-<div id="route"><i></i><div></div></div><div class="under"><span id="meters"></span><span id="timer"></span></div></div>
-<div id="dash"><div id="speed">0</div><div><b id="gear">N</b><small>km/sa</small></div></div>
-<button id="tow" data-key="tow"><i data-icon="winch"></i><span id="towText">VİNÇ</span></button>
-<div id="notice" role="status"></div>
-<div class="pads" id="steer">
-<button data-key="left" data-icon="left" aria-label="Sol"></button>
-<button data-key="right" data-icon="right" aria-label="Sağ"></button>
+<div id="catch"><span data-icon="fish"></span><b id="n">0</b><i></i><button id="bait" title="Yemi değiştir (Y)"></button></div>
+<div id="action">
+<div id="hint"></div>
+<div class="meter" hidden><b></b></div>
+<div class="buttons"><button class="orb" id="reset" title="Oltayı yerine koy (R)" aria-label="Oltayı yerine koy"></button><button class="primary" id="cast"></button><button class="orb" id="look" aria-label="Göle dön" title="Göle dön"></button></div>
 </div>
-<div class="pads" id="pedals">
-<button data-key="reverse" aria-label="Geri vites"><b>R</b><span>GERİ</span></button>
-<button data-key="brake" aria-label="Fren"><i data-icon="brake"></i><span>FREN</span></button>
-<button data-key="gas" aria-label="Gaz"><i data-icon="gas"></i><span>GAZ</span></button>
-</div>
-<div id="keyboard">W A S D &nbsp; Sürüş &nbsp; · &nbsp; Boşluk &nbsp; Fren &nbsp; · &nbsp; E &nbsp; Vinç &nbsp; · &nbsp; C &nbsp; Kamera &nbsp; · &nbsp; R &nbsp; Yola dön</div>
+<div id="explore"><div class="key">W A S D &nbsp; / &nbsp; Ok tuşlarıyla yürü · Sürükleyerek bak</div><button class="primary" id="back">İskeleye dön</button></div>
+<div id="stick"><b></b></div>
+<dialog id="guide"><button class="orb" id="close" aria-label="Kapat"></button>
+<div class="eyebrow">TURNA GÖLÜ</div><h2>İlk avın</h2>
+<div class="tabs"><button id="normal">Ekran</button><button id="headset">VR ve eller</button></div>
+<section id="screenGuide">
+<p><b>1 · Yemi seç.</b> Sol üstteki yem adına dokun veya Y tuşuna bas. Sürükleyerek göle doğru bak.</p>
+<p><b>2 · Oltayı at.</b> Atış düğmesine ya da boşluk tuşuna basılı tut. Mesafe için biraz bekle, ardından bırak.</p>
+<p><b>3 · Şamandırayı izle.</b> Suya batınca bir kez dokun. Tekrar basılı tutarak sar. Gerilim kırmızıya döndüğünde bırak, düşünce devam et.</p>
+<p><b>4 · Suya bırak.</b> Balığı inceledikten sonra suya geri gönder. R tuşuyla oltayı yerine koyabilirsin.</p>
 </section>
-<section id="overlay" hidden><article>
-<div class="tag"><i></i><span id="sub"></span></div>
-<h2 id="headline"></h2><div id="detail"></div>
-<div id="motor" hidden><span>Motor sesi</span><div role="group" aria-label="Motor sesi"><button data-engine="turbo" aria-pressed="true">Turbo Dizel</button><button data-engine="classic" aria-pressed="false">Klasik</button></div></div>
-<div class="actions" style="flex-wrap:wrap">
-<button class="primary" data-do="resume">Devam et</button>
-<button class="alt" data-do="bowl" hidden>Buz Çanağı</button>
-<button class="alt" data-do="runup" aria-label="Buz Çanağı 492 metre" hidden>492 m</button>
-<button class="alt" data-do="restart">Baştan</button><button class="alt" data-do="home" aria-label="Ana ekran" data-icon="home"></button><button class="alt" data-do="help" aria-label="Kontroller" data-icon="help"></button>
-</div>
-</article></section>
-<div id="error" hidden></div>
-<script type="module" src="./lab-0142eecc59.js"></script>
-</body></html>
+<section id="vrGuide" hidden>
+<p><b>1 · Kavrama.</b> Sağdaki sapa uzanıp yan kavrama tuşunu basılı tut. Alternatif olarak tetiğe bir kez bas. Soldaki yemi diğer elinle alıp sapa yaklaştırarak bırak.</p>
+<p><b>2 · Atış.</b> Tetiği basılı tut, kamışı ileri savururken bırak. Şamandıra batınca bileğini kaldır.</p>
+<p><b>3 · Sarma.</b> Boştaki elinle makaranın kolunu kavrayıp çevir veya tetiği kullan. Misina gerilince dur. Balığı diğer elinle tut ve suya bırak.</p>
+<p><b>El takibi.</b> Destekleniyorsa baş ve orta parmağı birleştirerek kavra. İşaret parmağıyla başparmağı birleştirmek tetik işlevi görür.</p>
+<p>A veya X ile yem seç. B veya Y ile iskeleyi ortala ve oltayı yerine koy. VR için başlığın tarayıcısından aç.</p>
+</section></dialog>
+<div id="load"><div>Turna <em>Gölü</em></div><small>Göl hazırlanıyor…</small></div>
+<script type="module" src="./turna-fb418a4995.js"></script></body></html>
