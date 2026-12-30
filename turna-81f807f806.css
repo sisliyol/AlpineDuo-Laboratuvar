@@ -39,6 +39,13 @@ body:not([data-mode=intro]) #home span{display:none}
 [data-mode=fish] #action{display:flex;flex-direction:column;align-items:center;gap:10px;bottom:var(--bot);left:50%;transform:translateX(-50%);width:max-content;max-width:94vw;pointer-events:none}
 #hint,.key{padding:9px 18px;font-size:17px;line-height:1.2;border-radius:22px;text-align:center}
 #cast{min-width:172px}
+#action[data-phase=landed] .buttons,body:not([data-mode=fish]) #release{display:none}
+#release{position:fixed;top:40%;left:50%;translate:-50% -50%;border-radius:28px;background:#073844ed;color:#ffdfa9;letter-spacing:.2px;padding:0 20px;min-height:49px;font-size:17px;border:1px solid #b1e7e29c;box-shadow:0 5px 18px #00182735}
+#release svg{color:#9be4de;width:21px}
+#release kbd{font:13px Summit,system-ui;border:1px solid #e9fffe69;padding:3px 5px;border-radius:5px;color:white}
+@media(hover:hover){#release:hover{background:#105758}}
+@media(pointer:coarse),(max-width:700px){#release kbd{display:none}}
+@media(max-height:480px){#release{min-height:43px;top:37%;font-size:16px}}
 #action[data-phase=bite] #cast,#action.hot #cast{background:#ff794e}
 .meter{position:relative;height:8px;background:#0c2134ac;border-radius:7px;overflow:hidden;width:215px}
 .meter b{display:block;height:100%;background:#6aebc8;transform-origin:left}
@@ -92,6 +99,18 @@ h2{margin:10px 0 18px;font-size:38px}
 #stats{display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:500;padding:12px 0}
 #stats b{font-size:18px;margin-left:5px;font-weight:700}
 #jumpToBest{gap:5px;color:#007267;min-height:34px}
+#speciesGuide{grid-column:1/-1;border-bottom:1px solid #cfd9d2}
+#speciesGuide summary{cursor:pointer;padding:12px 0;color:#19564f;font-weight:650}
+#speciesGuide summary span{float:right;font-weight:600;font-size:14px;letter-spacing:1px}
+#profiles>div{display:flex;align-items:center;gap:13px;padding:7px 0}
+#profiles>div:last-child{padding-bottom:16px}
+#profiles svg{width:32%;border-radius:7px}
+#profiles b{font-size:14px;font-weight:650}
+#profiles span{color:#007267;font-weight:700;margin-left:6px}
+#profiles small{display:block;color:#425b60;font-size:13px;margin-top:2px}
+#illustration{margin:0;position:relative;background:#f2ebd5}
+#illustration svg{max-height:24dvh}
+#illustration figcaption{position:absolute;bottom:3px;right:9px;color:#665841;font-size:11px}
 #entry{overflow:hidden;border-radius:13px;background:#163b43;color:white}
 #memory{width:100%;max-height:27dvh;object-fit:cover;object-position:center 55%;display:block}
 .entryData{padding:14px 18px 16px;display:flex;flex-direction:column;position:relative;gap:2px}
@@ -101,7 +120,7 @@ h2{margin:10px 0 18px;font-size:38px}
 #saveImage{position:absolute;right:15px;bottom:17px;color:#ffdda0;text-decoration:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid #c0d5ce6b}
 #saveImage svg{width:20px}
 #rowsTitle{font:normal 25px Georgia,serif;letter-spacing:-.55px;margin:21px 0 10px}
-#entries button{display:grid;width:100%;grid-template-columns:1fr 1fr 1.32fr 1.45fr;gap:5px;text-align:left;color:#375257;font-size:13px;line-height:1.2;border-bottom:1px solid #cfd9d2;padding:13px 6px}
+#entries button{display:grid;width:100%;grid-template-columns:1fr 1fr 2.2fr 1.5fr;gap:5px;text-align:left;color:#375257;font-size:13px;line-height:1.2;border-bottom:1px solid #cfd9d2;padding:13px 6px}
 #entries button[aria-pressed=true]{background:#e1ede5;color:#0e514f}
 #entries button span:first-child{font-weight:700;font-size:15px}
 #entries button span:last-child{text-align:right;font-size:12px}
@@ -109,7 +128,7 @@ h2{margin:10px 0 18px;font-size:38px}
 #journalInfo{font-size:14px;line-height:1.5;color:#425b60;margin:17px 0 4px}
 #openLog{min-height:38px;gap:8px}
 @media(max-width:680px){#album{padding:0 16px 15px}.spine{margin:0 -16px;padding:19px 16px}.spine h2{font-size:33px}#closeBook{top:18px;right:16px}#entries button{font-size:12px}.choices #log{flex-basis:100%;margin-top:2px;max-width:100%}#entries button span:first-child{font-size:13px}}
-@media(max-width:400px){.entryData{padding:14px}#detail{font-size:25px}#entries button{grid-template-columns:1fr 1fr 1.33fr 1fr}#when,#how{font-size:13px}}
+@media(max-width:400px){.entryData{padding:14px}#detail{font-size:25px}#entries button{grid-template-columns:1fr 1fr 1.9fr 1.15fr}#when,#how{font-size:13px}}
 @media(max-height:490px){#memory{max-height:190px}#album{max-height:96dvh}.choices #log{flex-basis:auto;margin:0}}
 
 #crew{color:#17353a;background:#fcf9ef;border:0;border-radius:23px;width:min(444px,94vw);max-height:94dvh;overflow:auto;padding:0 26px 18px;font:15px/1.4 system-ui,sans-serif;box-shadow:0 20px 92px #00172360}
@@ -154,21 +173,23 @@ button:disabled:not(#bait){opacity:.65;cursor:default}
  .choices:has(#invite:not([hidden])) button{flex:1 1 39%;font-size:16px;gap:6px}
 }
 @media(max-height:670px) and (min-width:700px){
- #album[open]:has(#entry:not([hidden])){display:grid;grid-template-columns:45% 1fr;grid-template-rows:auto auto auto minmax(65px,1fr) auto;width:min(840px,94vw);column-gap:20px;padding-bottom:12px;max-height:94dvh}
+ #album[open]:has(#entry:not([hidden])){display:grid;grid-template-columns:45% 1fr;grid-template-rows:auto auto auto auto minmax(65px,1fr) auto;width:min(840px,94vw);column-gap:20px;padding-bottom:12px;max-height:94dvh}
+ #speciesGuide summary{padding:8px 0}
+ #profiles{display:grid;grid-template-columns:1fr 1fr;gap:5px 16px}
  #album .spine{grid-column:1/-1;padding-block:13px}
  #album .spine h2{font-size:31px}
  #closeBook{top:16px}
  #stats{grid-column:1/-1;padding:5px 0}
- #entry{grid-row:3/5;align-self:start}
+ #entry{grid-row:4/6;align-self:start}
  #rowsTitle{margin:0 0 6px;font-size:22px}
  #entries{grid-column:2;overflow:auto;max-height:47dvh}
  #journalInfo{grid-column:1/-1;margin-top:10px}
  #entries button{font-size:12px;padding:11px 5px}
 }
 @media(max-height:465px) and (min-width:700px){
- #album .spine{padding-block:9px}#album .spine h2{font-size:24px}
- #album .eyebrow,#albumName,#rowsTitle,#journalInfo{display:none}#closeBook{top:5px}
- #memory{max-height:32dvh}#entry{grid-row:3/-1}#entries{grid-row:3/-1;max-height:62dvh}
+ #speciesGuide summary{padding:5px 0}#album .spine{padding-block:9px}#album .spine h2{font-size:24px}
+ #album .eyebrow,#rowsTitle,#journalInfo{display:none}#closeBook{top:5px}
+ #memory{max-height:32dvh}#entry{grid-row:4/-1}#entries{grid-row:4/-1;max-height:62dvh}
  .entryData{padding:8px 12px}#detail{font-size:21px}#when,#how{font-size:12px}
 }
 
