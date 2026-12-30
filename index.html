@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<title>Turna Gölü · V8 · Alpine Duo</title><meta name="theme-color" content="#0a2631"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect rx='8' width='32' height='32' fill='%23112d36'/%3E%3Cpath d='m3 22 11-17 5 8 3-3 8 12z' fill='%23f8c27e'/%3E%3C/svg%3E">
-<link rel="preload" href="./assets/summit.ttf" as="font" crossorigin><link rel="stylesheet" href="./turna-d31b48a0b8.css"></head>
+<title>Turna Gölü · V9 · Alpine Duo</title><meta name="theme-color" content="#0a2631"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect rx='8' width='32' height='32' fill='%23112d36'/%3E%3Cpath d='m3 22 11-17 5 8 3-3 8 12z' fill='%23f8c27e'/%3E%3C/svg%3E">
+<link rel="preload" href="./assets/summit.ttf" as="font" crossorigin><link rel="stylesheet" href="./turna-067090db9f.css"></head>
 <body data-mode="intro">
 <canvas id="view" aria-label="Turna Gölü ve Turna Konağı"></canvas>
 <div id="shade"></div>
 <header>
-<button id="home" title="Ana menü" aria-label="Ana menü"><svg width="48" height="38" viewBox="0 0 48 38"><path fill="currentColor" d="M0 30 17 3l7 11-4 6-3-5L8 30zm16 0L31 7l15 23h-8L31 19l-7 11z"/><path stroke="#ffd192" fill="none" stroke-width="2.3" d="M2 34h39"/></svg><span>ALPINE DUO <i>V8</i></span></button>
+<button id="home" title="Ana menü" aria-label="Ana menü"><svg width="48" height="38" viewBox="0 0 48 38"><path fill="currentColor" d="M0 30 17 3l7 11-4 6-3-5L8 30zm16 0L31 7l15 23h-8L31 19l-7 11z"/><path stroke="#ffd192" fill="none" stroke-width="2.3" d="M2 34h39"/></svg><span>ALPINE DUO <i>V9</i></span></button>
 <nav><button id="dusk" class="orb" title="Kuzey ışıkları" aria-label="Kuzey ışıkları"></button><button id="sound" class="orb" aria-label="Sesi aç" title="Ses"></button><button id="help" class="orb" aria-label="Nasıl oynanır?" title="Nasıl oynanır?"></button><button id="full" class="orb" aria-label="Tam ekran" title="Tam ekran"></button></nav>
 </header>
 <main id="intro">
@@ -20,7 +20,7 @@
 <button class="ghost" id="vr" hidden><span data-icon="vr"></span>VR'a gir</button>
 </div>
 </main>
-<div id="catch"><button id="openLog" aria-label="Av defterini aç" title="Av defteri (J)" aria-haspopup="dialog"><span data-icon="fish"></span><b id="n">0</b></button><i></i><button id="bait" title="Yemi değiştir (Y)"></button></div>
+<div id="catch"><button id="openLog" aria-label="Av defterini aç" title="Av defteri (J)" aria-haspopup="dialog"><span data-icon="fish"></span><b id="n">0</b></button><i></i><button id="bait" title="Yem çantası · Y ile sıradaki yem" aria-haspopup="dialog"></button></div>
 <div id="action">
 <div id="hint"></div>
 <div class="meter" hidden><b></b></div>
@@ -51,8 +51,9 @@
 <section id="screenGuide">
 
 <p><b>Kıyıdan avlanma.</b> Kıyıyı keşfet ile suya yaklaş. Balıkların olduğu yere bakıp <b>Burada avlan</b> düğmesine veya E tuşuna bas. Balığın göründüğü suya dokunarak hedefini seç. Atış düğmesine kısaca dokunursan yem yakına düşer. Yürü veya E ile aynı yerden gezmeye devam edebilirsin.</p>
-<p><b>1 · Yemi seç.</b> Sol üstteki yeme dokun veya Y tuşuna bas. Av defterindeki “Göldeki türler” bölümünde her balığın sevdiği yemi ve atış mesafesini bulabilirsin.</p>
+<p><b>1 · Yemi seç.</b> Sol üstteki yem adına dokunup yapay veya gerçek yem seç. Y tuşu sıradaki yeme geçer. Av defterindeki “Göldeki türler” bölümünde her balığın sevdiği yemi ve atış mesafesini bulabilirsin.</p>
 <p><b>2 · Oltayı at.</b> Atış düğmesine ya da boşluk tuşuna basılı tut. Mesafe için biraz bekle, ardından bırak.</p>
+<p><b>Sazlıkta turna.</b> Turuncu balığı sazların hemen dışına at. Kanca takılırsa iki kez kısa çek, arada gevşet. Sürekli asılırsan misina kopar.</p>
 <p><b>3 · Şamandırayı izle.</b> Suya batınca bir kez dokun. Tekrar basılı tutarak sar. Gerilim kırmızıya döndüğünde bırak, düşünce devam et.</p>
 <p><b>4 · Avını incele.</b> Fotoğrafın otomatik kaydedilir. Balığın üstündeki “Suya bırak” düğmesine dokun veya B tuşuna bas. Balık simgesinden ya da J ile defteri aç. R oltayı yerine koyar.</p>
 </section>
@@ -63,9 +64,10 @@
 <p><b>Kıyıda VR.</b> Kıyıyı keşfet ile bir yer seçip su kenarındaki gözlük simgesine dokun. Oturum seçtiğin yerde başlar.</p>
 <p><b>1 · Kavrama.</b> Sağdaki sapa uzanıp yan kavrama tuşunu basılı tut. Alternatif olarak tetiğe bir kez bas. Soldaki yemi diğer elinle alıp sapa yaklaştırarak bırak.</p>
 <p><b>2 · Atış.</b> Tetiği basılı tut, kamışı ileri savururken bırak. Şamandıra batınca bileğini kaldır.</p>
-<p><b>3 · Sarma.</b> Boştaki elinle makaranın kolunu kavrayıp çevir veya tetiği kullan. Misina gerilince dur. Balığı boş elinle kavra. Elini ileri ve aşağı uzatınca oyun suya ulaşmana yardım eder. Balık suya değdiğinde elini aç. Erken açarsan kepçeye döner. Olduğun yerde kalabilirsin.</p>
+<p><b>3 · Sarma.</b> Kamışı iki elle tutabilirsin. Makarayı kavrayıp çevir veya tetiği kullan. Kolu bırakmak için kavramayı aç. Sazlığa takılırsan tetiği iki kez kısa çekip arada bırak.</p>
+<p><b>4 · Suya bırakma.</b> Önündeki balığı boş elinle kavra ve suya uzat. Elini açınca balık yüzer. Suda tutarsan kuyruğuyla su sıçratır ve 6 saniyede elinden kurtulur.</p>
 <p><b>El takibi.</b> Destekleniyorsa baş ve orta parmağı birleştirerek kavra. İşaret parmağıyla başparmağı birleştirmek tetik işlevi görür.</p>
-<p>A veya X ile yem seç. Balık kepçedeyken aynı tuşla suya bırakabilirsin. B veya Y ile görüşü ortala ve oltayı yerine koy. VR için başlığın tarayıcısından aç.</p>
+<p>A veya X ile dokuz yemi sırayla gez. El takibinde kamışı tutarken boş elinin baş ve işaret parmağını birleştir. Balık kepçedeyken A veya X ile doğrudan suya bırakabilirsin. B veya Y ile görüşü ortala ve oltayı yerine koy. VR için başlığın tarayıcısından aç.</p>
 </section></dialog>
 <div id="load"><div>Turna <em>Gölü</em></div><small>Göl hazırlanıyor…</small></div>
-<script type="module" src="./turna-6e0b93f48b.js"></script></body></html>
+<script type="module" src="./turna-26d3518c8b.js"></script></body></html>
